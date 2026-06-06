@@ -64,13 +64,6 @@
       padding: 0;
     }
 
-    .contact {
-      padding: 12px 14px;
-      border-left: 4px solid var(--accent);
-      background: #f8fafc;
-      margin: 12px 0 0;
-    }
-
     a {
       color: var(--accent);
     }
@@ -86,8 +79,9 @@
     <section class="card">
       <h1>Privacy Policy for Music Bingo</h1>
       <p class="meta"><strong>Effective date:</strong> 2026-06-05</p>
+      <p class="meta"><strong>Public URL:</strong> <a href="https://piotrwojtek-debug.github.io/">https://piotrwojtek-debug.github.io/</a></p>
 
-      <p>This privacy policy explains how the Music Bingo app and its backend/proxy handle data when you use the app.</p>
+      <p>This privacy policy explains how the Music Bingo app handles data when you use the app.</p>
 
       <h2>1. Who we are</h2>
       <p><strong>Developer / data controller:</strong> Piotr Wojtek</p>
@@ -96,22 +90,22 @@
       <h2>2. Scope</h2>
       <p>This policy applies to:</p>
       <ul>
-        <li>the Android app "Music Bingo",</li>
-        <li>the backend/proxy used by the app for music recognition and other network-based features.</li>
+        <li>the Android app "Music Bingo".</li>
       </ul>
       <p>The app does not require user accounts.</p>
 
       <h2>3. Data we process</h2>
       <p>We only process data that is necessary to provide the app's core features.</p>
 
-      <h2>3.1 Camera images</h2>
-      <p>When you scan a bingo card, the app may process:</p>
+      <h2>3.1 Camera and gallery images</h2>
+      <p>When you scan or import a bingo card, the app may process:</p>
       <ul>
         <li>the photo of the card,</li>
+        <li>an image selected from your device gallery,</li>
         <li>cropped parts of the card,</li>
         <li>text recognized from the card.</li>
       </ul>
-      <p>This data is used for card detection, grid detection, OCR, and card editing.</p>
+      <p>This data is used for card detection, grid detection, OCR, image clue recognition, and card editing.</p>
 
       <h2>3.2 Audio samples</h2>
       <p>When you tap the music recognition button, the app may process:</p>
@@ -131,7 +125,7 @@
       </ul>
 
       <h2>3.4 Technical data</h2>
-      <p>When the app communicates with the backend or external recognition services, it may transmit limited technical data required to complete the request, such as:</p>
+      <p>When the app communicates with external recognition services, it may transmit limited technical data required to complete the request, such as:</p>
       <ul>
         <li>request headers,</li>
         <li>timestamps,</li>
@@ -140,6 +134,14 @@
       </ul>
       <p>We do not intentionally use this data for advertising or analytics.</p>
 
+      <h2>3.5 User API tokens</h2>
+      <p>The app may store locally on your device:</p>
+      <ul>
+        <li>your OpenAI API key,</li>
+        <li>your AudD API token.</li>
+      </ul>
+      <p>These tokens are entered by you, stored locally in encrypted app storage backed by Android Keystore, and used to call the corresponding external API directly from the app. The app does not send these tokens to our backend.</p>
+
       <h2>4. How we use data</h2>
       <p>We use data only to:</p>
       <ul>
@@ -147,27 +149,29 @@
         <li>recognize text on cards,</li>
         <li>recognize music on user request,</li>
         <li>store local game state,</li>
+        <li>store your API tokens locally so you do not need to paste them every time,</li>
         <li>keep the service working securely and reliably.</li>
       </ul>
 
       <h2>5. Sharing with third parties</h2>
       <p>The app may send data to:</p>
       <ul>
-        <li>our backend/proxy,</li>
-        <li>music recognition providers such as AudD or AcoustID,</li>
-        <li>other configured recognition services if they are enabled in the app or backend.</li>
+        <li>AudD, using the AudD API token you enter, for music recognition,</li>
+        <li>OpenAI, using the OpenAI API key you enter, for image or text recognition.</li>
       </ul>
       <p>When data is sent to a third party, it is sent only to process the request you started. We do not sell your data.</p>
 
       <h2>6. Data retention</h2>
       <p>Local data stays on your device until you delete it or uninstall the app.</p>
-      <p>We do not intentionally keep raw audio samples or raw card images longer than needed to process your request. Any temporary server-side logs should be limited to operational and security purposes and retained only for a short period.</p>
+      <p>API tokens stay on your device until you remove them in the app, clear app storage, or uninstall the app.</p>
+      <p>We do not intentionally keep raw audio samples or raw card images longer than needed to process your request. External providers may process requests according to their own terms and privacy policies.</p>
 
       <h2>7. Security</h2>
       <p>We use reasonable technical and organizational measures to protect data, including:</p>
       <ul>
         <li>HTTPS for network transfer,</li>
-        <li>keeping API secrets in the backend instead of in the mobile app,</li>
+        <li>storing user API tokens in encrypted local storage backed by Android Keystore,</li>
+        <li>excluding token storage from Android backup and device transfer rules,</li>
         <li>limiting microphone and camera use to user-initiated actions.</li>
       </ul>
 
@@ -175,23 +179,26 @@
       <p>You control when the app uses:</p>
       <ul>
         <li>the camera,</li>
+        <li>your selected gallery image,</li>
         <li>the microphone,</li>
-        <li>network-based recognition features.</li>
+        <li>network-based recognition features,</li>
+        <li>your OpenAI and AudD tokens.</li>
       </ul>
       <p>If you do not want the app to process a card image or audio sample, do not start the corresponding action.</p>
+      <p>You can remove stored API tokens in the app's token setup screen.</p>
 
       <h2>9. Deleting data</h2>
       <p>Because the app does not use user accounts, there is no account deletion flow.</p>
       <p>You can delete local app data by:</p>
       <ul>
         <li>removing cards or recognition history inside the app, if available,</li>
+        <li>removing stored API tokens inside the app,</li>
         <li>clearing the app's storage from Android settings,</li>
         <li>uninstalling the app.</li>
       </ul>
-      <p>If any server-side data needs to be deleted, contact us at the address above.</p>
 
       <h2>10. Changes to this policy</h2>
-      <p>We may update this policy if the app or backend changes. The latest version should always be published at the same public location.</p>
+      <p>We may update this policy if the app changes. The latest version should always be published at the same public location.</p>
 
       <p class="small">This page is intended to be used as the public privacy policy URL for Google Play.</p>
     </section>
